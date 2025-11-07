@@ -1,0 +1,25 @@
+
+<h3 style="text-align: center; padding: 1em; font-family: cursive;">PERSONAS</h3>
+
+<div class="w-100 d-flex justify-content-center">
+    <table class="table table-bordered table-success w-50">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>NOMBRE</th>
+                <th>EMAIL</th>
+                <th>EDAD</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for(p of personas; track p){
+                <tr>
+                    <td>{{p.IdPersona}}</td>
+                    <td>{{p.Nombre}}</td>
+                    <td>{{p.Email}}</td>
+                    <td>{{p.Edad}}</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
