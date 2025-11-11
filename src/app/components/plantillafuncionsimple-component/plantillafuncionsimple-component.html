@@ -1,0 +1,50 @@
+<main>
+    <h4 class="text-center p-3">Funciones Plantillas</h4>
+    <div class="d-flex w-100 justify-content-center">
+        <button class="btn btn-outline-dark" (click)="backToHome()">Volver</button>
+    </div>
+
+    <form class="w-25 mx-auto p-3" #plantillasForm="ngForm" (ngSubmit)="mostarPlanyilla()">
+        <label class="form-label">Selecicone Una Opción</label>
+        <select class="form-select" name="selectfunciones" #selectfunciones="ngModel" [(ngModel)]="currentFunction">
+            @for(f of funciones; track f){
+            <option value={{f}}>{{f}}</option>
+            }
+        </select>
+        <div class="d-grid p-1">
+            <button class="btn btn-outline-primary">Mostrar Plantilla</button>
+        </div>
+    </form>
+
+    @if(plantillaFuncion.length > 0){
+    <div class="d-flex w-100 justify-content-center">
+        <table class="table table-bordered table-primary mx-auto w-50">
+            <thead>
+                <tr>
+                    <th>ID EMPLEADO</th>
+                    <th>ID HOSPITAL</th>
+                    <th>ID SALA</th>
+                    <th>APELLIDO</th>
+                    <th>FUNCION</th>
+                    <th>TURNO</th>
+                    <th>SALARIO</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(emp of plantillaFuncion; track emp){
+                <tr>
+                    <td>{{emp.idEmpleado}}</td>
+                    <td>{{emp.idHospital}}</td>
+                    <td>{{emp.idSala}}</td>
+                    <td>{{emp.apellido}}</td>
+                    <td>{{emp.funcion}}</td>
+                    <td>{{emp.turno}}</td>
+                    <td>{{emp.salario}}</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    }
+
+</main>

@@ -1,0 +1,27 @@
+<main>
+    <h2 class="text-center text-danger p-2">Coches</h2>
+    <div class="d-flex w-100 justify-content-center">
+        <table class="table table-bordered table-danger w-50">
+            <thead>
+                <tr>
+                    <th>ID COCHE</th>
+                    <th>MARCA</th>
+                    <th>MODELO</th>
+                    <th>CONDUCTOR</th>
+                    <th>IMAGEN</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(c of coches; track c){
+                    <tr>
+                        <td>{{c.idcoche}}</td>
+                        <td>{{c.marca}}</td>
+                        <td>{{c.modelo}}</td>
+                        <td>{{c.conductor}}</td>
+                        <td><img src={{c.imagen}} width="30%"></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</main>
